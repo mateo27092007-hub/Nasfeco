@@ -1020,7 +1020,7 @@ def page_club():
 <html lang="es"><head><meta charset="UTF-8"><title>Club Nasfeco · Nasfeco</title><meta name="robots" content="noindex"><link rel="canonical" href="https://nasfeco.com/"><meta http-equiv="refresh" content="0; url=index.html#club"></head><body><a href="index.html#club">Ir al Club Nasfeco</a></body></html>
 '''
     title = "Club Nasfeco | Descuentos para clientes Waterdrop · Nasfeco"
-    desc = "Club Nasfeco: membresía exclusiva para clientes de Nasfeco, por $3.99 al mes sin IVA, con descuentos en locales aliados. Se adquiere comprando un equipo Waterdrop Filter mediante Nasfeco."
+    desc = "Club Nasfeco: membresía exclusiva para clientes de Nasfeco, por $51.99 al año sin IVA, con descuentos en locales aliados. Se adquiere comprando un equipo Waterdrop Filter mediante Nasfeco."
     h = head(title, desc, SITE + "club-nasfeco", SITE + "assets/x/wd-page-1016-new-2-pc.jpg",
              {"@context": "https://schema.org", "@type": "WebPage", "name": "Club Nasfeco", "description": desc, "url": SITE + "club-nasfeco"})
     h = h.replace("</head>", f'<link rel="stylesheet" href="css/club.css{CK.VER}">\n</head>')
@@ -1051,7 +1051,7 @@ def page_club():
       </div>
       <div class="cl-terms cl-rv">
         <div class="cl-term"><div class="cl-term-i">{svg(I_USER, 20, 1.5)}</div><h2>Solo para clientes de Nasfeco</h2><p>La membresía es exclusiva para quienes son clientes de Nasfeco.</p></div>
-        <div class="cl-term cl-term-p"><div class="cl-price cl-gold"><sup>$</sup>3.99</div><span>Al mes · sin IVA</span></div>
+        <div class="cl-term cl-term-p"><div class="cl-price cl-gold"><sup>$</sup>51.99</div><span>Al año · sin IVA</span></div>
         <div class="cl-term"><div class="cl-term-i">{svg(I_DROP, 20, 1.5)}</div><h2>Se adquiere con tu equipo</h2><p>Solo puedes comprarla al adquirir un equipo Waterdrop Filter mediante Nasfeco.</p></div>
       </div>
       <p class="cl-note cl-rv">Como miembro <b>disfrutas de todos los beneficios de la membresía</b>, incluidos los descuentos en los locales aliados.</p>
@@ -1061,7 +1061,7 @@ def page_club():
     <div class="cl-head cl-rv"><p class="cl-eb">Cómo entrar</p><h2 class="cl-h2">Tres pasos para ser <b class="cl-gold">miembro</b></h2></div>
     <div class="cl-sg">
       <div class="cl-s cl-rv"><i>1</i><h3>Elige tu equipo</h3><p>Adquiere un equipo Waterdrop Filter mediante Nasfeco.</p></div>
-      <div class="cl-s cl-rv" style="--d:.12s"><i>2</i><h3>Activa tu membresía</h3><p>Súmala con tu compra por $3.99 al mes, sin IVA.</p></div>
+      <div class="cl-s cl-rv" style="--d:.12s"><i>2</i><h3>Activa tu membresía</h3><p>Súmala con tu compra por $51.99 al año, sin IVA.</p></div>
       <div class="cl-s cl-rv" style="--d:.24s"><i>3</i><h3>Disfruta tus descuentos</h3><p>Aprovecha los beneficios en los locales aliados del Club.</p></div>
     </div>
   </div></section>

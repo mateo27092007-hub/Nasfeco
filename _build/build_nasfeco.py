@@ -385,14 +385,14 @@ a{color:inherit;text-decoration:none}
     </div>
     <div class="cl-terms">
       <div class="cl-term"><div class="cl-term-i">{svg("M20 21a8 8 0 10-16 0M12 12a4.5 4.5 0 100-9 4.5 4.5 0 000 9z", 20, 1.5)}</div><h3>Solo para clientes de Nasfeco</h3><p>La membresía es exclusiva para quienes son clientes de Nasfeco.</p></div>
-      <div class="cl-term cl-term-p"><div class="cl-price cl-gold"><sup>$</sup>3.99</div><span>Al mes · sin IVA</span></div>
+      <div class="cl-term cl-term-p"><div class="cl-price cl-gold"><sup>$</sup>51.99</div><span>Al año · sin IVA</span></div>
       <div class="cl-term"><div class="cl-term-i">{svg("M12 3s7 7.2 7 12a7 7 0 01-14 0c0-4.8 7-12 7-12z", 20, 1.5)}</div><h3>Se adquiere con tu equipo</h3><p>Solo podrás comprarla al adquirir un equipo Waterdrop Filter mediante Nasfeco.</p></div>
     </div>
     <p class="cl-note">Como miembro <b>disfrutarás de todos los beneficios de la membresía</b>, incluidos los descuentos en los locales aliados.</p>
     <h3 class="cl-pd-sub">Cómo funcionará</h3>
     <ol class="cl-pd-steps">
       <li><b>Elige tu equipo</b><span>Adquiere un equipo Waterdrop Filter mediante Nasfeco.</span></li>
-      <li><b>Activa tu membresía</b><span>Súmala con tu compra por $3.99 al mes, sin IVA.</span></li>
+      <li><b>Activa tu membresía</b><span>Súmala con tu compra por $51.99 al año, sin IVA.</span></li>
       <li><b>Disfruta tus descuentos</b><span>Aprovecha los beneficios en los locales aliados del Club.</span></li>
     </ol>
     <p class="cl-pd-soon">Estamos preparando el lanzamiento. Muy pronto te contaremos qué locales forman parte del Club.</p>

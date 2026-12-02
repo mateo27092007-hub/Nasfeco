@@ -68,8 +68,20 @@ a{color:inherit;text-decoration:none}
 .p-legal a:hover,.p-legal .ck-set:hover{color:#fff}
 .ck-on .p-legal{display:none}
 @media (prefers-reduced-motion:reduce){.side-c>*{animation:none;opacity:1;transform:none}}
+.p-club{position:fixed;top:calc(18px + env(safe-area-inset-top,0px));right:22px;z-index:22;width:104px;height:104px;padding:0;border:0;border-radius:50%;cursor:pointer;color:#E8CF96;background:radial-gradient(circle at 35% 28%,#2A2B31,#0A0B0E 68%);box-shadow:0 0 0 1px rgba(232,207,150,.6),0 14px 34px rgba(0,0,0,.5),0 0 44px rgba(217,182,111,.28);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.p-club:hover{transform:scale(1.07);box-shadow:0 0 0 1px #F4E3B8,0 18px 40px rgba(0,0,0,.55),0 0 60px rgba(217,182,111,.45)}
+.p-club:focus-visible{outline:2px solid #F4E3B8;outline-offset:4px}
+.p-club::after{content:'';position:absolute;inset:-5px;border-radius:50%;border:1px solid rgba(232,207,150,.55);animation:pcPing 2.8s ease-out infinite;pointer-events:none}
+.p-club-ring{position:absolute;inset:0;width:100%;height:100%;animation:pcSpin 24s linear infinite}
+.p-club-ring text{font:600 8.6px var(--f);fill:#E8CF96}
+.p-club-c{position:absolute;inset:27px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(232,207,150,.45);background:radial-gradient(circle at 40% 30%,rgba(232,207,150,.14),transparent 70%)}
+.p-club-c svg{width:30px;height:30px;margin-left:3px}
+@keyframes pcSpin{to{transform:rotate(360deg)}}
+@keyframes pcPing{0%{transform:scale(.96);opacity:.9}100%{transform:scale(1.14);opacity:0}}
+@media (prefers-reduced-motion:reduce){.p-club-ring,.p-club::after{animation:none}}
 @media (max-width:860px){
   .portal{flex-direction:column;height:auto}
+  .p-club{position:absolute}
   .side,.side:hover{flex:none;min-height:88vh}
   .side-c{padding:0 24px 56px}
   .divider{display:none}
@@ -78,7 +90,14 @@ a{color:inherit;text-decoration:none}
   .side:first-child .side-c{padding-top:170px}
   .p-legal{position:static;justify-content:center;border-radius:0;padding:16px;background:var(--navy-d)}
 }
+@media (max-width:560px){
+  .p-top{align-items:flex-start;padding-left:16px;padding-right:100px}
+  .p-club{top:calc(14px + env(safe-area-inset-top,0px));right:12px;width:76px;height:76px}
+  .p-club-c{inset:19px}
+  .p-club-c svg{width:22px;height:22px}
+}
 </style>
+<link rel="stylesheet" href="css/club.css?v=36">
 </head>
 <body>
 
@@ -107,6 +126,55 @@ a{color:inherit;text-decoration:none}
   <div class="divider"></div>
 </main>
 <div class="p-bot"><span>Elige tu destino</span></div>
+<button type="button" class="p-club" data-club-open aria-haspopup="dialog" aria-label="Club Nasfeco: ver qué es">
+  <svg class="p-club-ring" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="pcRing" d="M50 50m-37 0a37 37 0 1 1 74 0a37 37 0 1 1-74 0"/></defs><text><textPath href="#pcRing" textLength="230" lengthAdjust="spacing">CLUB NASFECO · COMING SOON ·</textPath></text></svg>
+  <span class="p-club-c"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="pcMark" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F7E9C4"/><stop offset="1" stop-color="#A9843F"/></linearGradient></defs><path d="M9 7L33 20 9 33Z" fill="none" stroke="url(#pcMark)" stroke-width="4.5" stroke-linejoin="round"/><circle cx="9" cy="7" r="5.5" fill="url(#pcMark)"/><circle cx="33" cy="20" r="5.5" fill="url(#pcMark)"/><circle cx="9" cy="33" r="5.5" fill="url(#pcMark)"/></svg></span>
+</button>
+<dialog class="cl cl-d cl-pd" id="cl-pd" aria-labelledby="cl-pd-t">
+  <button type="button" class="cl-d-x" data-pd-close aria-label="Cerrar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="cl-pd-in">
+    <div class="cl-pd-g">
+      <div>
+        <p class="cl-soon-tag"><i aria-hidden="true"></i>Coming Soon</p>
+        <h2 class="cl-pd-h" id="cl-pd-t">Club <b class="cl-gold">Nasfeco</b></h2>
+        <p class="cl-lead">Será la membresía exclusiva para los clientes de Nasfeco: tu purificador Waterdrop también te abrirá la puerta a descuentos en locales aliados de muchas industrias.</p>
+      </div>
+      <div class="cl-cardw" data-tilt aria-hidden="true"><div class="cl-float"><div class="cl-mcard">
+          <svg class="cl-mc-guil" viewBox="0 0 500 315" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="translate(405 150)" fill="none" stroke="#E8CF96" stroke-opacity=".24" stroke-width=".6"><ellipse rx="205" ry="66" transform="rotate(0)"/><ellipse rx="205" ry="66" transform="rotate(5)"/><ellipse rx="205" ry="66" transform="rotate(10)"/><ellipse rx="205" ry="66" transform="rotate(15)"/><ellipse rx="205" ry="66" transform="rotate(20)"/><ellipse rx="205" ry="66" transform="rotate(25)"/><ellipse rx="205" ry="66" transform="rotate(30)"/><ellipse rx="205" ry="66" transform="rotate(35)"/><ellipse rx="205" ry="66" transform="rotate(40)"/><ellipse rx="205" ry="66" transform="rotate(45)"/><ellipse rx="205" ry="66" transform="rotate(50)"/><ellipse rx="205" ry="66" transform="rotate(55)"/><ellipse rx="205" ry="66" transform="rotate(60)"/><ellipse rx="205" ry="66" transform="rotate(65)"/><ellipse rx="205" ry="66" transform="rotate(70)"/><ellipse rx="205" ry="66" transform="rotate(75)"/><ellipse rx="205" ry="66" transform="rotate(80)"/><ellipse rx="205" ry="66" transform="rotate(85)"/><ellipse rx="205" ry="66" transform="rotate(90)"/><ellipse rx="205" ry="66" transform="rotate(95)"/><ellipse rx="205" ry="66" transform="rotate(100)"/><ellipse rx="205" ry="66" transform="rotate(105)"/><ellipse rx="205" ry="66" transform="rotate(110)"/><ellipse rx="205" ry="66" transform="rotate(115)"/><ellipse rx="205" ry="66" transform="rotate(120)"/><ellipse rx="205" ry="66" transform="rotate(125)"/><ellipse rx="205" ry="66" transform="rotate(130)"/><ellipse rx="205" ry="66" transform="rotate(135)"/><ellipse rx="205" ry="66" transform="rotate(140)"/><ellipse rx="205" ry="66" transform="rotate(145)"/><ellipse rx="205" ry="66" transform="rotate(150)"/><ellipse rx="205" ry="66" transform="rotate(155)"/><ellipse rx="205" ry="66" transform="rotate(160)"/><ellipse rx="205" ry="66" transform="rotate(165)"/><ellipse rx="205" ry="66" transform="rotate(170)"/><ellipse rx="205" ry="66" transform="rotate(175)"/></g></svg>
+          <div class="cl-mc-top"><div class="cl-mc-brand"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="clMark" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F7E9C4"/><stop offset="1" stop-color="#A9843F"/></linearGradient></defs><path d="M9 7L33 20 9 33Z" fill="none" stroke="url(#clMark)" stroke-width="4.5" stroke-linejoin="round"/><circle cx="9" cy="7" r="5.5" fill="url(#clMark)"/><circle cx="33" cy="20" r="5.5" fill="url(#clMark)"/><circle cx="9" cy="33" r="5.5" fill="url(#clMark)"/></svg>NASFECO</div><div class="cl-mc-tag">Coming Soon</div></div>
+          <div class="cl-mc-mid"><svg class="cl-mc-chip" viewBox="0 0 62 47" aria-hidden="true"><defs><linearGradient id="clChip" x1="0" y1="0" x2="62" y2="47" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F7E9C4"/><stop offset=".45" stop-color="#C9A45C"/><stop offset=".7" stop-color="#F0DBA8"/><stop offset="1" stop-color="#9A7637"/></linearGradient></defs><rect x=".5" y=".5" width="61" height="46" rx="8" fill="url(#clChip)" stroke="#6E5426"/><path d="M0 16h20M0 31h20M42 16h20M42 31h20M20 0c2 8 2 39 0 47M42 0c-2 8-2 39 0 47M20 16c7-4 15-4 22 0M20 31c7 4 15 4 22 0" fill="none" stroke="#6E5426" stroke-width="1.1"/></svg><svg class="cl-mc-nfc" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8.5a8 8 0 010 7M10 6a12 12 0 010 12M14 3.5a17 17 0 010 17"/></svg></div>
+          <div class="cl-mc-name">Club Nasfeco</div>
+          <div class="cl-mc-bot"><div><small>Titular</small><span>Cliente Nasfeco</span></div><div style="text-align:right"><small>Equipo</small><span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s7 7.2 7 12a7 7 0 01-14 0c0-4.8 7-12 7-12z"/></svg>Waterdrop Filter</span></div></div>
+        </div></div></div>
+    </div>
+    <div class="cl-terms">
+      <div class="cl-term"><div class="cl-term-i"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21a8 8 0 10-16 0M12 12a4.5 4.5 0 100-9 4.5 4.5 0 000 9z"/></svg></div><h3>Solo para clientes de Nasfeco</h3><p>La membresía es exclusiva para quienes son clientes de Nasfeco.</p></div>
+      <div class="cl-term cl-term-p"><div class="cl-price cl-gold"><sup>$</sup>3.99</div><span>Al mes · sin IVA</span></div>
+      <div class="cl-term"><div class="cl-term-i"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s7 7.2 7 12a7 7 0 01-14 0c0-4.8 7-12 7-12z"/></svg></div><h3>Se adquiere con tu equipo</h3><p>Solo podrás comprarla al adquirir un equipo Waterdrop Filter mediante Nasfeco.</p></div>
+    </div>
+    <p class="cl-note">Como miembro <b>disfrutarás de todos los beneficios de la membresía</b>, incluidos los descuentos en los locales aliados.</p>
+    <h3 class="cl-pd-sub">Cómo funcionará</h3>
+    <ol class="cl-pd-steps">
+      <li><b>Elige tu equipo</b><span>Adquiere un equipo Waterdrop Filter mediante Nasfeco.</span></li>
+      <li><b>Activa tu membresía</b><span>Súmala con tu compra por $3.99 al mes, sin IVA.</span></li>
+      <li><b>Disfruta tus descuentos</b><span>Aprovecha los beneficios en los locales aliados del Club.</span></li>
+    </ol>
+    <p class="cl-pd-soon">Estamos preparando el lanzamiento. Muy pronto te contaremos qué locales forman parte del Club.</p>
+    <div class="cl-btns"><a class="cl-btn cl-btn-g" href="waterdrop.html#ofertas">Ver equipos Waterdrop</a><a class="cl-btn cl-btn-o" href="https://wa.me/593997312362?text=Hola%20Nasfeco%2C%20quiero%20saber%20m%C3%A1s%20del%20Club%20Nasfeco" target="_blank" rel="noopener">Quiero saber más</a></div>
+  </div>
+</dialog>
+<script>
+(function () {
+  var d = document.getElementById('cl-pd');
+  if (!d || !d.showModal) return;
+  var open = function () { if (!d.open) d.showModal(); d.scrollTop = 0; };
+  document.querySelectorAll('[data-club-open]').forEach(function (b) { b.addEventListener('click', open); });
+  d.addEventListener('click', function (e) { if (e.target === d || e.target.closest('[data-pd-close]')) d.close(); });
+  d.addEventListener('close', function () { if (location.hash === '#club') history.replaceState(null, '', location.pathname + location.search); });
+  if (location.hash === '#club') open();
+})();
+</script>
+<script src="js/club.js?v=36"></script>
 <div class="p-legal"><a href="politica-cookies.html">Política de cookies</a><span aria-hidden="true">·</span><button type="button" class="ck-set" data-cookie-settings>Configurar cookies</button></div>
 <div class="ck" id="ck" role="dialog" aria-modal="false" aria-labelledby="ck-t" hidden>
   <p id="ck-t"><b>Cookies</b>Solo usamos el almacenamiento imprescindible para que la web funcione. Los videos de YouTube, los mapas de Google y la medición de anuncios de Google colocan sus propias cookies, así que solo se cargan si aceptas. Puedes cambiar tu elección cuando quieras desde el pie de página. <a href="politica-cookies.html">Política de cookies</a></p>

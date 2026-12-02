@@ -5,6 +5,7 @@ import itertools
 import os, json, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import nf_consent as CK
+import club_card as CC
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -176,7 +177,6 @@ def top(subnav=None, side=None):
       <li><a href="waterdrop.html#ofertas">Purificadores {svg(I_DOWN, 12)}</a><div class="x-mega">{mega}</div></li>
       <li><a href="waterdrop.html#ahorro">Calcula tu ahorro</a></li>
       <li><a href="repuestos">Repuestos</a></li>
-      <li><a href="club-nasfeco.html" style="color:#9A7B3C;font-weight:600">Club Nasfeco</a></li>
       <li><a href="waterdrop.html#contacto">Contacto</a></li>
       <li><a href="#" data-quiz class="cta" onclick="return false">Encuentra tu purificador</a></li>
     </ul>
@@ -190,7 +190,6 @@ def top(subnav=None, side=None):
   <div class="x-mnav-top">{wd_brand()}<button class="x-icon" data-menu-close aria-label="Cerrar">{svg(I_X, 22)}</button></div>
   {mnav}
   <a href="repuestos">Filtros de repuesto</a>
-  <a href="club-nasfeco.html" style="color:#9A7B3C;font-weight:600">Club Nasfeco</a>
   <a href="#" data-quiz onclick="return false">Encuentra tu purificador</a>
   <a href="waterdrop.html#ahorro">Calcula tu ahorro</a>
   <a href="waterdrop.html#servicio">Servicio Nasfeco</a>
@@ -218,7 +217,7 @@ def bottom(extra=""):
       <div><h4>Purificadores</h4>
         <a href="product-x12.html">Waterdrop X12</a><a href="product-g5p700a.html">Waterdrop G5P700A</a><a href="product-g2p600.html">Waterdrop G2P600</a><a href="product-uf.html">Ultrafiltración UF</a><a href="product-smart.html">Dispensador ED01</a><a href="waterdrop.html#comparar">Comparar modelos</a></div>
       <div><h4>Servicio Nasfeco</h4>
-        <a href="repuestos">Filtros de repuesto</a><a href="club-nasfeco.html">Club Nasfeco</a><a href="waterdrop.html#faq">Preguntas frecuentes</a><a href="waterdrop.html#contacto">Agendar instalación</a>
+        <a href="repuestos">Filtros de repuesto</a><a href="waterdrop.html#faq">Preguntas frecuentes</a><a href="waterdrop.html#contacto">Agendar instalación</a>
         <a href="https://wa.me/593997312362?text=Hola%2C%20necesito%20soporte%20t%C3%A9cnico%20con%20mi%20equipo%20Waterdrop" target="_blank" rel="noopener">Soporte técnico</a><a href="nasfeco.html">Soluciones para empresas</a>{CK.FOOT}</div>
       <div><h4>Contacto</h4><p style="margin-bottom:10px"><a href="purificadores-agua-quito">Quito</a> · <a href="purificadores-agua-guayaquil">Guayaquil</a> · <a href="purificadores-agua-cuenca">Cuenca</a> · <a href="purificadores-agua-loja">Loja</a></p><p style="margin-bottom:8px"><a href="https://nasfecousa.com/">Miami, Florida (EE. UU.)<br><b style="font-weight:600">nasfecousa.com ↗</b></a></p><p style="margin-bottom:8px">Madrid, España</p><p style="margin-bottom:8px">Medellín, Colombia</p><p style="margin-bottom:8px">Ecuador: Quito, Guayaquil, Cuenca y Loja · Trabajamos en todo el país</p><p>WhatsApp: +593 99 731 2362</p></div>
     </div>
@@ -1012,8 +1011,14 @@ def page_repuestos():
 # =========================================================== PÁGINA: CLUB NASFECO
 # True: el Club se muestra como "Coming Soon". False: página completa con membresía y locales (datos en js/club.js).
 CLUB_COMING_SOON = True
+# True: el Club vive en la portada (index.html, círculo arriba a la derecha) y esta página solo redirige allí.
+CLUB_EN_PORTADA = True
 
 def page_club():
+    if CLUB_EN_PORTADA:
+        return '''<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><title>Club Nasfeco · Nasfeco</title><meta name="robots" content="noindex"><link rel="canonical" href="https://nasfeco.com/"><meta http-equiv="refresh" content="0; url=index.html#club"></head><body><a href="index.html#club">Ir al Club Nasfeco</a></body></html>
+'''
     title = "Club Nasfeco | Descuentos para clientes Waterdrop · Nasfeco"
     desc = "Club Nasfeco: membresía exclusiva para clientes de Nasfeco, por $3.99 al mes sin IVA, con descuentos en locales aliados. Se adquiere comprando un equipo Waterdrop Filter mediante Nasfeco."
     h = head(title, desc, SITE + "club-nasfeco", SITE + "assets/x/wd-page-1016-new-2-pc.jpg",
@@ -1028,13 +1033,7 @@ def page_club():
     guil = f"""<svg class="cl-mc-guil" viewBox="0 0 500 315" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="translate(405 150)" fill="none" stroke="#E8CF96" stroke-opacity=".24" stroke-width=".6">{rings}</g></svg>"""
     mark = """<svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="clMark" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F7E9C4"/><stop offset="1" stop-color="#A9843F"/></linearGradient></defs><path d="M9 7L33 20 9 33Z" fill="none" stroke="url(#clMark)" stroke-width="4.5" stroke-linejoin="round"/><circle cx="9" cy="7" r="5.5" fill="url(#clMark)"/><circle cx="33" cy="20" r="5.5" fill="url(#clMark)"/><circle cx="9" cy="33" r="5.5" fill="url(#clMark)"/></svg>"""
     chip = """<svg class="cl-mc-chip" viewBox="0 0 62 47" aria-hidden="true"><defs><linearGradient id="clChip" x1="0" y1="0" x2="62" y2="47" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F7E9C4"/><stop offset=".45" stop-color="#C9A45C"/><stop offset=".7" stop-color="#F0DBA8"/><stop offset="1" stop-color="#9A7637"/></linearGradient></defs><rect x=".5" y=".5" width="61" height="46" rx="8" fill="url(#clChip)" stroke="#6E5426"/><path d="M0 16h20M0 31h20M42 16h20M42 31h20M20 0c2 8 2 39 0 47M42 0c-2 8-2 39 0 47M20 16c7-4 15-4 22 0M20 31c7 4 15 4 22 0" fill="none" stroke="#6E5426" stroke-width="1.1"/></svg>"""
-    card = f'''<div class="cl-cardw" data-tilt aria-hidden="true"><div class="cl-float"><div class="cl-mcard">
-          {guil}
-          <div class="cl-mc-top"><div class="cl-mc-brand">{mark}NASFECO</div><div class="cl-mc-tag">Membresía</div></div>
-          <div class="cl-mc-mid">{chip}{svg(I_NFC, 22, 1.7).replace('<svg ', '<svg class="cl-mc-nfc" ')}</div>
-          <div class="cl-mc-name">Club Nasfeco</div>
-          <div class="cl-mc-bot"><div><small>Titular</small><span>Cliente Nasfeco</span></div><div style="text-align:right"><small>Equipo</small><span>{svg(I_DROP, 14, 1.8)}Waterdrop Filter</span></div></div>
-        </div></div></div>'''
+    card = CC.card()
     body = top() + f'''
 <main class="cl">
   <div class="cl-demo" id="cl-demo" hidden>Vista previa: los locales de esta página son ejemplos y se reemplazarán por los reales.</div>

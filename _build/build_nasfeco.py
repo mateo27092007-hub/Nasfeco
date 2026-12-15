@@ -312,13 +312,14 @@ a{color:inherit;text-decoration:none}
 .p-club:hover{transform:scale(1.07);box-shadow:0 0 0 1px #F4E3B8,0 18px 40px rgba(0,0,0,.55),0 0 60px rgba(217,182,111,.45)}
 .p-club:focus-visible{outline:2px solid #F4E3B8;outline-offset:4px}
 .p-club::after{content:'';position:absolute;inset:-5px;border-radius:50%;border:1px solid rgba(232,207,150,.55);animation:pcPing 2.8s ease-out infinite;pointer-events:none}
-.p-club-ring{position:absolute;inset:0;width:100%;height:100%;animation:pcSpin 24s linear infinite}
+.p-club-ring{position:absolute;inset:0;width:100%;height:100%}
+.p-club-ring text{transform-box:view-box;transform-origin:50% 50%;animation:pcSpin 24s linear infinite}
 .p-club-ring text{font:600 8.6px var(--f);fill:#E8CF96}
 .p-club-c{position:absolute;inset:27px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(232,207,150,.45);background:radial-gradient(circle at 40% 30%,rgba(232,207,150,.14),transparent 70%)}
 .p-club-c svg{width:30px;height:30px;margin-left:3px}
 @keyframes pcSpin{to{transform:rotate(360deg)}}
 @keyframes pcPing{0%{transform:scale(.96);opacity:.9}100%{transform:scale(1.14);opacity:0}}
-@media (prefers-reduced-motion:reduce){.p-club-ring,.p-club::after{animation:none}}
+@media (prefers-reduced-motion:reduce){.p-club-ring text,.p-club::after{animation:none}}
 @media (max-width:860px){
   .portal{flex-direction:column;height:auto}
   .p-club{position:absolute}

@@ -11,14 +11,17 @@ COOKIES_URL = "politica-cookies.html"
 
 # Montserrat servida desde la propia web (assets/fonts). Antes venía de Google Fonts.
 HEAD = f'''<link rel="preload" href="assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/consent.css{VER}">'''
+<link rel="stylesheet" href="css/consent.css{VER}">
+<link rel="stylesheet" href="css/navidad.css{VER}">
+<script>(function(){{var d=new Date(),m=d.getMonth();if(m===11||(m===0&&d.getDate()<=6))document.documentElement.classList.add('xmas')}})()</script>'''
 
 # Banner de cookies. Rechazar y Aceptar llevan exactamente el mismo botón. Va justo antes de los scripts de la página.
 BAR = f'''<div class="ck" id="ck" role="dialog" aria-modal="false" aria-labelledby="ck-t" hidden>
   <p id="ck-t"><b>Cookies</b>Solo usamos el almacenamiento imprescindible para que la web funcione. Los videos de YouTube, los mapas de Google y la medición de anuncios de Google colocan sus propias cookies, así que solo se cargan si aceptas. Puedes cambiar tu elección cuando quieras desde el pie de página. <a href="{COOKIES_URL}">Política de cookies</a></p>
   <div class="ck-b"><button type="button" class="ck-btn" data-consent="no">Rechazar</button><button type="button" class="ck-btn" data-consent="yes">Aceptar</button></div>
 </div>
-<script src="js/consent.js{VER}"></script>'''
+<script src="js/consent.js{VER}"></script>
+<script src="js/navidad.js{VER}" defer></script>'''
 
 # Enlaces del pie de página
 FOOT = f'<a href="{COOKIES_URL}">Política de cookies</a><button type="button" class="ck-set" data-cookie-settings>Configurar cookies</button>'

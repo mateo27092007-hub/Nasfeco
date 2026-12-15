@@ -1,0 +1,40 @@
+/* =========================================================
+   NAVIDAD · Todo depende de la clase "xmas" en <html>,
+   que se pone sola del 1 de diciembre al 6 de enero
+   (script en _build/nf_consent.py). Fuera de esas fechas
+   la web se ve como siempre.
+   ========================================================= */
+
+/* Gorrito en el logo de Nasfeco (todas las páginas) */
+.xmas .nf-logo{position:relative}
+.xmas .nf-logo::before{content:'';position:absolute;z-index:2;left:-2.5%;top:-36%;width:15%;aspect-ratio:64/52;background:url(../assets/navidad/gorro.svg) no-repeat center/contain;transform:rotate(-16deg);pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+
+.xmas .p-top .nf-logo::before{left:7px;top:-5px;width:27px}
+.xmas .x-group .nf-logo::before{top:-24%}
+
+/* Gorrito en el logo de NASFECO Miami */
+.xmas .p-us{position:relative;overflow:visible}
+.xmas .p-us::before{content:'';position:absolute;z-index:2;left:8px;top:-13px;width:30px;aspect-ratio:64/52;background:url(../assets/navidad/gorro.svg) no-repeat center/contain;transform:rotate(-18deg);pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+.xmas .x-group-us{position:relative}
+.xmas .x-group-us::before{content:'';position:absolute;z-index:2;left:-8px;top:2px;width:14px;aspect-ratio:64/52;background:url(../assets/navidad/gorro.svg) no-repeat center/contain;transform:rotate(-20deg);pointer-events:none}
+
+/* Guirnalda de luces bajo el menú y arriba de la portada */
+.xmas .x-header{position:relative}
+.xmas .x-header::before,.xmas .x-header::after,.xmas .portal::before,.xmas .portal::after{content:'';position:absolute;left:0;right:0;height:22px;pointer-events:none;background-repeat:repeat-x;background-size:120px 22px}
+.xmas .x-header::before,.xmas .x-header::after{top:100%;z-index:61}
+.xmas .x-header::before,.xmas .portal::before{background-image:url(../assets/navidad/luces-a.svg);animation:xmLuz 2.4s ease-in-out infinite}
+.xmas .x-header::after,.xmas .portal::after{background-image:url(../assets/navidad/luces-b.svg);animation:xmLuz 2.4s ease-in-out infinite reverse}
+.xmas .portal{position:relative}
+.xmas .portal::before,.xmas .portal::after{top:0;z-index:15;background-position:30px 0}
+@keyframes xmLuz{0%,100%{opacity:1;filter:drop-shadow(0 0 4px rgba(255,214,120,.75))}50%{opacity:.45;filter:none}}
+
+/* Saludo */
+.xmas .p-bot span::before{content:'✦ Felices fiestas · ';color:#F5C542;letter-spacing:.3em}
+.xmas .x-foot-b::before{content:'✦ Felices fiestas y un próspero 2027 te desea todo el equipo de Nasfeco';flex-basis:100%;color:#F5C542;font-weight:600;letter-spacing:.02em}
+
+/* Nieve (la dibuja js/navidad.js) */
+.xm-snow{position:fixed;inset:0;z-index:55;pointer-events:none}
+
+@media (prefers-reduced-motion:reduce){
+  .xmas .x-header::before,.xmas .x-header::after,.xmas .portal::before,.xmas .portal::after{animation:none}
+}

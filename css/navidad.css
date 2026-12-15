@@ -44,6 +44,7 @@
 @keyframes xmPop{from{transform:scale(.4);opacity:0}}
 .xm-gift{position:fixed;z-index:54;width:20px;height:20px;margin-left:-10px;pointer-events:none;animation:xmDrop 3s cubic-bezier(.45,0,.8,.6) forwards}
 @keyframes xmDrop{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:1}80%{opacity:1}100%{transform:translate(var(--dx),55vh) rotate(var(--rot));opacity:0}}
+@media (max-width:560px){.xm-thief-run{width:40px;height:45px}.xm-shh{right:26px;bottom:40px}}
 @media (max-width:560px){.xm-say{max-width:150px;padding:7px 10px 8px;font-size:11px}.xm-say b,.xm-say em{font-size:10.5px}.xm-gift{width:15px;height:15px}}
 @keyframes xmFly{0%{transform:translate(0,0)}40%{transform:translate(calc(-100vw - 110%),-24px)}40.01%,100%{transform:translate(calc(-100vw - 110%),-24px)}}
 @keyframes xmBob{from{transform:translateY(-5px) rotate(-1.5deg)}to{transform:translateY(5px) rotate(1deg)}}
@@ -59,9 +60,9 @@
 .xm-bod{display:block;width:100%;height:100%;animation:xmTurn 13s linear 1.5s infinite}
 .xm-thief-run .xm-elf{animation:xmHop .28s ease-in-out infinite alternate}
 @keyframes xmHop{to{transform:translateY(-3px)}}
-@keyframes xmSneak{0%{left:-70px}20%,42%{left:46%}56%,100%{left:calc(100% + 20px)}}
+@keyframes xmSneak{0%{left:-70px}22%,42%{left:calc(100% - 62px)}50%,100%{left:calc(100% + 20px)}}
 @keyframes xmTurn{0%,20%{transform:none}23%{transform:translateY(-14px)}26%,34%{transform:none}36%,40%{transform:scaleX(-1)}42%,100%{transform:none}}
-.xm-shh{position:absolute;left:30px;bottom:52px;padding:3px 8px;border-radius:10px;background:#fff;border:1.5px solid #1E9E5A;color:#14683B;font:800 11px/1.2 'Montserrat',sans-serif;white-space:nowrap;opacity:0;animation:xmShh 13s linear 1.5s infinite;box-shadow:0 4px 10px rgba(10,25,47,.18)}
+.xm-shh{position:absolute;right:34px;bottom:50px;padding:3px 8px;border-radius:10px;background:#fff;border:1.5px solid #1E9E5A;color:#14683B;font:800 11px/1.2 'Montserrat',sans-serif;white-space:nowrap;opacity:0;animation:xmShh 13s linear 1.5s infinite;box-shadow:0 4px 10px rgba(10,25,47,.18)}
 @keyframes xmShh{0%,25%{opacity:0;transform:translateY(4px)}27%,40%{opacity:1;transform:none}42%,100%{opacity:0}}
 .xm-runner{position:fixed;z-index:400;width:44px;height:50px;margin:-50px 0 0 -22px;pointer-events:none;transform-origin:50% 100%}
 .xm-bump{animation:xmBump .5s cubic-bezier(.3,1.8,.5,1)}
@@ -70,7 +71,7 @@
 /* Compra navideña: botones, recuadro de compra, tarjetas y carrito */
 .xmas [data-add]{position:relative;overflow:visible;background:linear-gradient(180deg,#E03445,#A3122A);border-color:#A3122A;color:#fff;box-shadow:0 8px 18px -10px rgba(163,18,42,.8)}
 .xmas [data-add]:hover{background:linear-gradient(180deg,#C8172E,#86101F);border-color:#86101F}
-.xmas [data-add]::before{content:'';position:absolute;left:-2px;right:-2px;top:-5px;height:15px;background:url(../assets/navidad/nieve.svg) no-repeat 0 0/100% 100%;border-radius:6px 6px 0 0;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(10,25,47,.18))}
+.xmas [data-add]::before{content:'';flex:none;width:18px;height:18px;background:url(../assets/navidad/regalo.svg) no-repeat center/contain;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
 .xmas [data-buy]{border-color:#A3122A;color:#A3122A}
 .xmas [data-buy]:hover{background:#A3122A;border-color:#A3122A;color:#fff}
 .xmas .x-pinfo .x-btns,.xmas .x-of .x-btns{position:relative}

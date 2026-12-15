@@ -33,7 +33,7 @@
 .xmas .x-foot-b::before{content:'✦ Felices fiestas y un próspero 2027 te desea todo el equipo de Nasfeco';flex-basis:100%;color:#F5C542;font-weight:600;letter-spacing:.02em}
 
 /* Santa Claus y sus renos cruzan volando la parte de arriba (lo agrega js/navidad.js) */
-.xm-sleigh{position:fixed;z-index:54;top:clamp(200px,27vh,260px);left:100%;width:clamp(170px,20vw,300px);pointer-events:none;animation:xmFly 40s linear 2.5s infinite;will-change:transform}
+.xm-sleigh{position:fixed;z-index:54;top:clamp(200px,27vh,260px);left:100%;width:clamp(170px,20vw,300px);pointer-events:none;animation:xmFly 70s linear 2.5s infinite;will-change:transform}
 .xm-sleigh img{display:block;width:100%;height:auto;animation:xmBob 1.1s ease-in-out infinite alternate;filter:drop-shadow(0 6px 10px rgba(0,0,0,.28)) drop-shadow(0 0 14px rgba(255,236,170,.35))}
 .xm-say{position:absolute;left:56%;bottom:calc(100% - 4px);display:flex;flex-direction:column;gap:2px;width:max-content;max-width:230px;padding:10px 14px 11px;border-radius:16px;background:#fff;border:2px solid #F5C542;box-shadow:0 10px 24px rgba(10,25,47,.25);color:#0A192F;font:500 13px/1.3 'Montserrat',-apple-system,'Segoe UI',sans-serif;text-decoration:none;pointer-events:auto;cursor:pointer;transform-origin:20% 100%;animation:xmPop .5s cubic-bezier(.3,1.6,.5,1) both}
 .xm-say::after{content:'';position:absolute;left:22px;top:100%;border:8px solid transparent;border-top-color:#F5C542;border-bottom:0}
@@ -45,7 +45,7 @@
 .xm-gift{position:fixed;z-index:54;width:20px;height:20px;margin-left:-10px;pointer-events:none;animation:xmDrop 3s cubic-bezier(.45,0,.8,.6) forwards}
 @keyframes xmDrop{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:1}80%{opacity:1}100%{transform:translate(var(--dx),55vh) rotate(var(--rot));opacity:0}}
 @media (max-width:560px){.xm-say{max-width:150px;padding:7px 10px 8px;font-size:11px}.xm-say b,.xm-say em{font-size:10.5px}.xm-gift{width:15px;height:15px}}
-@keyframes xmFly{0%{transform:translate(0,0)}35%{transform:translate(calc(-100vw - 110%),-24px)}35.01%,100%{transform:translate(calc(-100vw - 110%),-24px)}}
+@keyframes xmFly{0%{transform:translate(0,0)}40%{transform:translate(calc(-100vw - 110%),-24px)}40.01%,100%{transform:translate(calc(-100vw - 110%),-24px)}}
 @keyframes xmBob{from{transform:translateY(-5px) rotate(-1.5deg)}to{transform:translateY(5px) rotate(1deg)}}
 
 /* Elfos traviesos (los agrega js/navidad.js) */

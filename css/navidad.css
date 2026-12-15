@@ -67,6 +67,24 @@
 .xm-bump{animation:xmBump .5s cubic-bezier(.3,1.8,.5,1)}
 @keyframes xmBump{40%{transform:scale(1.35) rotate(-8deg)}}
 
+/* Compra navideña: botones, recuadro de compra, tarjetas y carrito */
+.xmas [data-add]{position:relative;overflow:visible;background:linear-gradient(180deg,#E03445,#A3122A);border-color:#A3122A;color:#fff;box-shadow:0 8px 18px -10px rgba(163,18,42,.8)}
+.xmas [data-add]:hover{background:linear-gradient(180deg,#C8172E,#86101F);border-color:#86101F}
+.xmas [data-add]::before{content:'';position:absolute;left:-2px;right:-2px;top:-5px;height:15px;background:url(../assets/navidad/nieve.svg) no-repeat 0 0/100% 100%;border-radius:6px 6px 0 0;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(10,25,47,.18))}
+.xmas [data-buy]{border-color:#A3122A;color:#A3122A}
+.xmas [data-buy]:hover{background:#A3122A;border-color:#A3122A;color:#fff}
+.xmas .x-pinfo .x-btns,.xmas .x-of .x-btns{position:relative}
+.xmas .x-pinfo .x-btns::after{content:'';position:absolute;right:-12px;top:-20px;width:42px;aspect-ratio:64/48;background:url(../assets/navidad/lazo.svg) no-repeat center/contain;transform:rotate(14deg);pointer-events:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.2))}
+.xmas .x-of-img::after{content:'';position:absolute;top:10px;right:12px;width:46px;aspect-ratio:64/48;background:url(../assets/navidad/lazo.svg) no-repeat center/contain;transform:rotate(10deg);pointer-events:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.18))}
+.xmas .x-of{box-shadow:inset 0 0 0 2px rgba(245,197,66,.55)}
+.xm-gifttag{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:6px 14px 6px 8px;border-radius:30px;background:#FDEDEF;border:1px solid #F5B8C0;color:#A3122A;font-size:13px;font-weight:700}
+.xm-gifttag img{width:20px;height:20px}
+.x-of .xm-gifttag{align-self:flex-start;margin:0 0 12px;padding:4px 11px 4px 6px;font-size:12px}
+.x-of .xm-gifttag img{width:16px;height:16px}
+.xm-gifttag+.x-price{margin-top:10px}
+.xmas .x-icons [data-open-cart]::before{content:'';position:absolute;z-index:1;left:3px;top:-4px;width:20px;aspect-ratio:64/52;background:url(../assets/navidad/gorro.svg) no-repeat center/contain;transform:rotate(-20deg);pointer-events:none}
+.xmas .x-cart-h h3::before{content:'';display:inline-block;width:22px;height:22px;margin-right:8px;vertical-align:-4px;background:url(../assets/navidad/regalo.svg) no-repeat center/contain}
+
 /* Nieve (la dibuja js/navidad.js) */
 .xm-snow{position:fixed;inset:0;z-index:55;pointer-events:none}
 

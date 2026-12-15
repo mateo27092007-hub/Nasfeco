@@ -102,6 +102,11 @@
     };
   }, true);
 
+  // Etiqueta de regalo junto al precio en el recuadro de compra y en las tarjetas de ofertas
+  const tag = t => { const d = document.createElement('div'); d.className = 'xm-gifttag'; d.innerHTML = '<img src="assets/navidad/regalo.svg" alt="">' + t; return d; };
+  document.querySelectorAll('.x-pinfo .x-price').forEach(pr => pr.insertAdjacentElement('beforebegin', tag('El regalo perfecto para esta Navidad')));
+  document.querySelectorAll('.x-of .x-of-b .x-price').forEach(pr => pr.insertAdjacentElement('beforebegin', tag('Ideal para regalar')));
+
   const c = document.createElement('canvas');
   c.className = 'xm-snow';
   c.setAttribute('aria-hidden', 'true');

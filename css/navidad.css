@@ -48,6 +48,25 @@
 @keyframes xmFly{0%{transform:translate(0,0)}35%{transform:translate(calc(-100vw - 110%),-24px)}35.01%,100%{transform:translate(calc(-100vw - 110%),-24px)}}
 @keyframes xmBob{from{transform:translateY(-5px) rotate(-1.5deg)}to{transform:translateY(5px) rotate(1deg)}}
 
+/* Elfos traviesos (los agrega js/navidad.js) */
+.xm-elf{display:block;width:100%;height:100%;overflow:visible}
+.xm-leg{transform-box:fill-box;transform-origin:50% 0}
+.xm-leg1{animation:xmLeg .28s ease-in-out infinite alternate}
+.xm-leg2{animation:xmLeg .28s ease-in-out infinite alternate-reverse}
+@keyframes xmLeg{from{transform:rotate(-28deg)}to{transform:rotate(28deg)}}
+.xm-thief{position:relative;height:0;clip-path:inset(-140px 0 -12px 0);pointer-events:none}
+.xm-thief-run{position:absolute;bottom:4px;left:-70px;width:52px;height:58px;animation:xmSneak 13s linear 1.5s infinite}
+.xm-bod{display:block;width:100%;height:100%;animation:xmTurn 13s linear 1.5s infinite}
+.xm-thief-run .xm-elf{animation:xmHop .28s ease-in-out infinite alternate}
+@keyframes xmHop{to{transform:translateY(-3px)}}
+@keyframes xmSneak{0%{left:-70px}20%,42%{left:46%}56%,100%{left:calc(100% + 20px)}}
+@keyframes xmTurn{0%,20%{transform:none}23%{transform:translateY(-14px)}26%,34%{transform:none}36%,40%{transform:scaleX(-1)}42%,100%{transform:none}}
+.xm-shh{position:absolute;left:30px;bottom:52px;padding:3px 8px;border-radius:10px;background:#fff;border:1.5px solid #1E9E5A;color:#14683B;font:800 11px/1.2 'Montserrat',sans-serif;white-space:nowrap;opacity:0;animation:xmShh 13s linear 1.5s infinite;box-shadow:0 4px 10px rgba(10,25,47,.18)}
+@keyframes xmShh{0%,25%{opacity:0;transform:translateY(4px)}27%,40%{opacity:1;transform:none}42%,100%{opacity:0}}
+.xm-runner{position:fixed;z-index:400;width:44px;height:50px;margin:-50px 0 0 -22px;pointer-events:none;transform-origin:50% 100%}
+.xm-bump{animation:xmBump .5s cubic-bezier(.3,1.8,.5,1)}
+@keyframes xmBump{40%{transform:scale(1.35) rotate(-8deg)}}
+
 /* Nieve (la dibuja js/navidad.js) */
 .xm-snow{position:fixed;inset:0;z-index:55;pointer-events:none}
 

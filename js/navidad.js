@@ -52,6 +52,56 @@
     setTimeout(() => g.remove(), 3200);
   }, 1500);
 
+  // Elfos traviesos: uno se roba un purificador en el recuadro de compra
+  // y otro lleva al carrito lo que agregas
+  const ELF = '<svg class="xm-elf" viewBox="0 0 64 72" aria-hidden="true">'
+    + '<g class="xm-leg xm-leg1"><path d="M29 50l-5 13" stroke="#D62839" stroke-width="5" stroke-linecap="round"/><path d="M29 50l-5 13" stroke="#fff" stroke-width="5" stroke-dasharray="2 3" stroke-linecap="round"/><path d="M24 63c-4 0-7 1-7 3h9z" fill="#14683B"/></g>'
+    + '<g class="xm-leg xm-leg2"><path d="M35 50l5 13" stroke="#D62839" stroke-width="5" stroke-linecap="round"/><path d="M35 50l5 13" stroke="#fff" stroke-width="5" stroke-dasharray="2 3" stroke-linecap="round"/><path d="M40 63c4 0 8 1 8 3h-10z" fill="#14683B"/></g>'
+    + '<path d="M25 31h15l3 19H22z" fill="#1E9E5A"/><path d="M22 42h21v4H22z" fill="#1A1A1A"/><rect x="30" y="41.5" width="5" height="5" rx="1" fill="#F5C542"/>'
+    + '<path d="M24 31l3 4 3-4 3 4 3-4 3 4 3-4z" fill="#D62839"/>'
+    + '<circle cx="32" cy="23" r="8.5" fill="#F2C7A5"/><path d="M39 21l7-5-4 8z" fill="#F2C7A5"/>'
+    + '<circle cx="35.5" cy="22.5" r="1.2" fill="#1A1A1A"/><circle cx="37" cy="26" r="1.8" fill="#F28B82" opacity=".6"/><path d="M31 27c2 1.6 4 1.6 5.5 0" stroke="#8A3B2A" stroke-width="1.2" fill="none" stroke-linecap="round"/>'
+    + '<path d="M23 18h18c-3-9-15-15-28-11 7 2 10 6 10 11z" fill="#1E9E5A"/><rect x="22.5" y="15.5" width="19" height="4" rx="2" fill="#D62839"/><circle cx="12.5" cy="7.5" r="3" fill="#F5C542"/>'
+    + '<g class="xm-arm"><path d="M37 34l8 3" stroke="#1E9E5A" stroke-width="4.5" stroke-linecap="round"/></g>'
+    + '<rect x="42" y="26" width="15" height="22" rx="2.5" fill="#fff" stroke="#C9D3DC" stroke-width="1.2"/><rect x="42" y="26" width="15" height="5" rx="2" fill="#E7EEF4"/><path d="M49.5 35c2.4 2.6 3.4 4.4 3.4 5.8a3.4 3.4 0 01-6.8 0c0-1.4 1-3.2 3.4-5.8z" fill="#2B8DD8"/>'
+    + '<circle cx="45" cy="37.5" r="2.4" fill="#F2C7A5"/>'
+    + '</svg>';
+
+  // 1. El ladrón del recuadro de compra (páginas de producto)
+  document.querySelectorAll('.x-pinfo .x-req-btn').forEach(btn => {
+    const track = document.createElement('div');
+    track.className = 'xm-thief';
+    track.setAttribute('aria-hidden', 'true');
+    track.innerHTML = '<div class="xm-thief-run"><span class="xm-shh">¡Shhh!</span><span class="xm-bod">' + ELF + '</span></div>';
+    btn.insertAdjacentElement('afterend', track);
+  });
+
+  // 2. El elfo que lleva tu purificador al carrito
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-add]');
+    if (!b) return;
+    const r = b.getBoundingClientRect();
+    const cart = [...document.querySelectorAll('[data-open-cart]')].map(c => c.getBoundingClientRect()).find(c => c.width && c.bottom > 0 && c.top < innerHeight);
+    const sx = r.left + r.width / 2, sy = r.top - 6;
+    const tx = cart ? cart.left + cart.width / 2 : innerWidth - 40, ty = cart ? cart.top + cart.height / 2 : 36;
+    const el = document.createElement('div');
+    el.className = 'xm-runner';
+    el.innerHTML = ELF;
+    el.style.left = sx + 'px';
+    el.style.top = sy + 'px';
+    document.body.appendChild(el);
+    const flip = tx < sx ? -1 : 1, dx = tx - sx, dy = ty - sy, steps = 7, frames = [];
+    for (let i = 0; i <= steps; i++) {
+      const k = i / steps, hop = i % 2 ? -26 : 0;
+      frames.push({ transform: `translate(${dx * k}px,${dy * k + hop * (1 - k * .6)}px) scaleX(${flip}) scale(${1 - k * .35})` });
+    }
+    const dur = Math.min(1500, Math.max(800, Math.hypot(dx, dy) * 1.3));
+    el.animate(frames, { duration: dur, easing: 'linear', fill: 'forwards' }).onfinish = () => {
+      el.remove();
+      document.querySelectorAll('[data-open-cart]').forEach(c => { c.classList.remove('xm-bump'); void c.offsetWidth; c.classList.add('xm-bump'); });
+    };
+  }, true);
+
   const c = document.createElement('canvas');
   c.className = 'xm-snow';
   c.setAttribute('aria-hidden', 'true');

@@ -6,6 +6,13 @@
 (function () {
   if (!document.documentElement.classList.contains('xmas')) return;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // Santa Claus y sus renos
+  const sl = document.createElement('div');
+  sl.className = 'xm-sleigh';
+  sl.setAttribute('aria-hidden', 'true');
+  sl.innerHTML = '<img src="assets/navidad/trineo.svg" alt="" width="330" height="100">';
+  document.body.appendChild(sl);
+
   const c = document.createElement('canvas');
   c.className = 'xm-snow';
   c.setAttribute('aria-hidden', 'true');

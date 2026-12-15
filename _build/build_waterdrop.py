@@ -13,6 +13,8 @@ WA_PATH = re.sub(r'^<path d="|"$', "", open(os.path.join(HERE, "wa_path.txt"), e
 SITE = "https://nasfeco.com/"
 PRICES = {"x12": (1099, 1299), "x16": (1599, 1999), "x8": (699, 799), "uf": (189, 249), "smart": (99, 129)}
 PROMO_END = "2026-10-31"
+# Certificaciones documentadas en cada página de producto (la UF no tiene una publicada)
+CERT_CHIP = {"x12": "NSF/ANSI 42, 58 y 372", "g5": "NSF/ANSI 58 y 372", "g2": "NSF/ANSI 372", "smart": "NSF/ANSI 42 y 372"}
 
 def A(name):
     """Ruta a un recurso en assets/x (usa .webp si se optimizó)."""
@@ -1331,6 +1333,7 @@ def pick(pid):
       <span class="x-of-badge">{badge}</span>{"" if pid in QUOTE else f'<span class="x-of-save" data-promo>Ahorras <b data-saveamt="{pid}"></b></span>'}
       <a class="x-of-img" href="{OFFER_URL[pid]}"><img src="{OFFER_IMG[pid]}" alt="{name}" loading="lazy"></a>
       <div class="x-of-b"><span class="x-of-k">{kick}</span><h3><a href="{OFFER_URL[pid]}">{name}</a></h3><ul class="x-of-specs">{sp}</ul>
+        {f'<span class="x-of-cert">{svg(I_SHIELD, 16, 2)}Certificado {CERT_CHIP[pid]}</span>' if pid in CERT_CHIP else ""}
         <div class="x-price">{price_in(pid)}</div>{code(pid)}{buttons(pid)}
         <p class="x-of-nf">{svg(I_SHIELD, 16, 1.8)} Instalación, garantía y soporte de Nasfeco</p></div>
     </article>'''

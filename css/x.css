@@ -1183,3 +1183,14 @@ a.x-bi-link em{display:block;font-style:normal;font-size:12px;font-weight:700;co
 
 .x-nav>li>a{white-space:nowrap}
 @media (max-width:1320px){.x-nav{gap:18px}}
+/* Certificados destacados en la tienda */
+.x-banner .x-metric-btn{position:relative;padding:8px 14px 8px 12px;background:rgba(16,185,129,.12);border:1.5px solid rgba(16,185,129,.5);border-radius:12px;box-shadow:0 8px 20px -14px rgba(5,150,105,.8);animation:xCertGlow 2.8s ease-in-out infinite}
+.x-banner .x-metric-btn:hover{background:rgba(16,185,129,.2)}
+.x-banner .x-metric-btn b{color:#047857}
+@keyframes xCertGlow{50%{box-shadow:0 0 0 5px rgba(16,185,129,.14),0 8px 20px -14px rgba(5,150,105,.8)}}
+.x-btn-g[data-cv-open]{position:relative;overflow:hidden;box-shadow:0 12px 26px -12px rgba(5,150,105,.85)}
+.x-btn-g[data-cv-open]::after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);animation:xCertShine 3.6s ease-in-out infinite;pointer-events:none}
+@keyframes xCertShine{0%,55%{left:-60%}100%{left:130%}}
+.x-of-cert{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;margin:-4px 0 14px;padding:5px 11px 5px 8px;border-radius:30px;background:#E7F8F1;border:1px solid #9FDCC4;color:#047857;font-size:12px;font-weight:700}
+.x-of-cert svg{flex:none;color:#059669}
+@media (prefers-reduced-motion:reduce){.x-banner .x-metric-btn,.x-btn-g[data-cv-open]::after{animation:none}}

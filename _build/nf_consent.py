@@ -5,7 +5,7 @@ Cookies: solo almacenamiento imprescindible. YouTube, Google Maps y Google Ads s
 (lógica en js/consent.js; estilos en css/consent.css)."""
 
 # Súbelo cada vez que cambies un .css o .js, para que el navegador no use la versión vieja.
-VER = "?v=36"
+VER = "?v=37"
 
 COOKIES_URL = "politica-cookies.html"
 
